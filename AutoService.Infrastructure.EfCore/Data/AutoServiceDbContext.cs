@@ -17,6 +17,13 @@ public class AutoServiceDbContext(DbContextOptions<AutoServiceDbContext> options
     {
         base.OnModelCreating(modelBuilder);
 
+        modelBuilder.Entity<ReceivedRepairOrder>(receipt =>
+        {
+            receipt.ToTable("received_repair_orders");
+            receipt.HasKey(x => x.MessageId);
+            receipt.Property(x => x.MessageId).HasColumnName("message_id").ValueGeneratedNever();
+        });
+
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AutoServiceDbContext).Assembly);
     }
 }

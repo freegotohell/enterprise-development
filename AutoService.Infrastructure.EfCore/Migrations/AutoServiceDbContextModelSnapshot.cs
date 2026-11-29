@@ -331,6 +331,17 @@ namespace AutoService.Infrastructure.EfCore.Migrations
                         });
                 });
 
+            modelBuilder.Entity("AutoService.Infrastructure.EfCore.Data.ReceivedRepairOrder", b =>
+                {
+                    b.Property<Guid>("MessageId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("message_id");
+
+                    b.HasKey("MessageId");
+
+                    b.ToTable("received_repair_orders", (string)null);
+                });
+
             modelBuilder.Entity("AutoService.Domain.Entities.Car", b =>
                 {
                     b.HasOne("AutoService.Domain.Entities.Client", "Client")
