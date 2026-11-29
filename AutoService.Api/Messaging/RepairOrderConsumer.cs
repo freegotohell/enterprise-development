@@ -1,10 +1,10 @@
-using System.ComponentModel.DataAnnotations;
 using AutoService.Contracts.Dto;
 using AutoService.Contracts.Interfaces;
 using AutoService.Infrastructure.EfCore.Data;
 using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using MySql.Data.MySqlClient;
+using System.ComponentModel.DataAnnotations;
 
 namespace AutoService.Api.Messaging;
 

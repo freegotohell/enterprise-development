@@ -1,14 +1,14 @@
+using AutoService.Api.Messaging;
+using AutoService.Api.Middleware;
 using AutoService.Contracts.Interfaces;
+using AutoService.Contracts.Messaging;
 using AutoService.Infrastructure.EfCore;
 using AutoService.Infrastructure.EfCore.Data;
-using Microsoft.EntityFrameworkCore;
-using System.Text.Json.Serialization;
-using AutoService.Api.Middleware;
 using AutoService.ServiceDefaults;
-using AutoService.Api.Messaging;
-using AutoService.Contracts.Messaging;
 using MassTransit;
+using Microsoft.EntityFrameworkCore;
 using RabbitMQ.Client;
+using System.Text.Json.Serialization;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
