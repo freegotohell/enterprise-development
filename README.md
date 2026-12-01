@@ -193,7 +193,7 @@ GET /api/repairorders/{id}/totalcost
 
 ## Aspire и телеметрия
 
-`AutoService.AppHost` создаёт базу `autoservice` в MySQL и запускает RabbitMQ с плагином управления (`WithManagementPlugin()`). API ожидает готовности базы и брокера, генератор — готовности брокера. Строки подключения передаёт Aspire.
+`AutoService.AppHost` создаёт базу `autoservice` в MySQL и запускает RabbitMQ с плагином управления (`WithManagementPlugin()`). API ожидает готовности базы и брокера. Генератор запускается, когда брокер готов и проверка API по адресу `/health` прошла успешно. Строки подключения передаёт Aspire.
 
 В `AutoService.Api` вызывается `builder.AddServiceDefaults()`. Общие настройки включают OpenTelemetry (логи, метрики и трассировки), health checks, service discovery и HTTP resilience. В среде разработки доступны health endpoints `/health` и `/alive`.
 

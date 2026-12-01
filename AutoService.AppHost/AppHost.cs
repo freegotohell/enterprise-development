@@ -6,11 +6,13 @@ IResourceBuilder<MySqlDatabaseResource> database = mysql.AddDatabase("autoservic
 
 var rabbitmq = builder.AddRabbitMQ("rabbitmq").WithManagementPlugin();
 
-builder.AddProject<Projects.AutoService_Api>("api")
+var api = builder.AddProject<Projects.AutoService_Api>("api")
+    .WithHttpHealthCheck("/health")
     .WithReference(database).WaitFor(database)
     .WithReference(rabbitmq).WaitFor(rabbitmq);
 
 builder.AddProject<Projects.AutoService_Generator>("generator")
-    .WithReference(rabbitmq).WaitFor(rabbitmq);
+    .WithReference(rabbitmq).WaitFor(rabbitmq)
+    .WaitFor(api);
 
 builder.Build().Run();

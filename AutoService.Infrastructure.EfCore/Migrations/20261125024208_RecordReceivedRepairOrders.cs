@@ -2,32 +2,31 @@
 
 #nullable disable
 
-namespace AutoService.Infrastructure.EfCore.Migrations
+namespace AutoService.Infrastructure.EfCore.Migrations;
+
+/// <inheritdoc />
+public partial class RecordReceivedRepairOrders : Migration
 {
     /// <inheritdoc />
-    public partial class RecordReceivedRepairOrders : Migration
+    protected override void Up(MigrationBuilder migrationBuilder)
     {
-        /// <inheritdoc />
-        protected override void Up(MigrationBuilder migrationBuilder)
-        {
-            migrationBuilder.CreateTable(
-                name: "received_repair_orders",
-                columns: table => new
-                {
-                    message_id = table.Column<Guid>(type: "char(36)", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_received_repair_orders", x => x.message_id);
-                })
-                .Annotation("MySQL:Charset", "utf8mb4");
-        }
+        migrationBuilder.CreateTable(
+            name: "received_repair_orders",
+            columns: table => new
+            {
+                message_id = table.Column<Guid>(type: "char(36)", nullable: false)
+            },
+            constraints: table =>
+            {
+                table.PrimaryKey("PK_received_repair_orders", x => x.message_id);
+            })
+            .Annotation("MySQL:Charset", "utf8mb4");
+    }
 
-        /// <inheritdoc />
-        protected override void Down(MigrationBuilder migrationBuilder)
-        {
-            migrationBuilder.DropTable(
-                name: "received_repair_orders");
-        }
+    /// <inheritdoc />
+    protected override void Down(MigrationBuilder migrationBuilder)
+    {
+        migrationBuilder.DropTable(
+            name: "received_repair_orders");
     }
 }
